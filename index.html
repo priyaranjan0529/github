@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Priya Ranjan Portfolio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        dark: "#0f0f1a",
+      },
+    },
+  },
+  plugins: [],
+};
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-dark text-white font-sans;
+}
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Education from "./components/Education";
+import Internship from "./components/Internship";
+import Skills from "./components/Skills";
+import Certifications from "./components/Certifications";
+import Interests from "./components/Interests";
+import Footer from "./components/Footer";
+
+export default function App() {
+  return (
+    <div>
+      <Navbar />
+      <Hero />
+      <About />
+      <Education />
+      <Internship />
+      <Skills />
+      <Certifications />
+      <Interests />
+      <Footer />
+    </div>
+  );
+}
+import { motion } from "framer-motion";
+
+export default function Navbar() {
+  return (
+    <motion.nav
+      className="fixed top-0 w-full bg-dark/70 backdrop-blur-md z-50 flex justify-between px-8 py-4"
+      initial={{ y: -80 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6 }}
+    >
+      <h1 className="text-xl font-bold">Priya Ranjan</h1>
+      <div className="space-x-6">
+        {["About", "Education", "Internship", "Skills", "Certifications", "Interests", "Contact"].map((item) => (
+          <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-purple-400 transition">
+            {item}
+          </a>
+        ))}
+      </div>
+    </motion.nav>
+  );
+}
+import { motion } from "framer-motion";
+
+export default function Hero() {
+  return (
+    <section id="hero" className="h-screen flex flex-col justify-center items-center text-center relative">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+      >
+        <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+          Priya Ranjan
+        </h1>
+        <p className="mt-4 text-lg">Biotechnology Undergraduate | Aspiring Genetic Engineer</p>
+        <p className="mt-2 max-w-xl mx-auto text-gray-300">
+          "Exploring biological systems, fermentation processes, and genetic engineering applications"
+        </p>
+        <button className="mt-6 px-6 py-3 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 hover:scale-105 transition">
+          View Portfolio
+        </button>
+      </motion.div>
+    </section>
+  );
+}
+import { motion } from "framer-motion";
+
+export default function About() {
+  return (
+    <section id="about" className="py-20 px-8 grid md:grid-cols-2 gap-12 items-center">
+      <motion.img
+        src="/profile-placeholder.jpg"
+        alt="Profile"
+        className="rounded-full w-64 h-64 mx-auto shadow-lg hover:scale-105 transition"
+        initial={{ scale: 0.8, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      />
+      <motion.div
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <h2 className="text-3xl font-bold mb-4">About Me</h2>
+        <p className="text-gray-300 leading-relaxed">
+          I am a Biotechnology undergraduate with a strong academic interest in genetic engineering and the study of biological systems at molecular and cellular levels...
+        </p>
+      </motion.div>
+    </section>
+  );
+}
+import { motion } from "framer-motion";
+
+const timeline = [
+  { year: "2025–2029", title: "B.Tech Biotechnology – Lovely Professional University" },
+  { year: "2023", title: "Senior Secondary – Kendriya Vidyalaya No.1, AFS Pune" },
+];
+
+export default function Education() {
+  return (
+    <section id="education" className="py-20 px-8">
+      <h2 className="text-3xl font-bold mb-12">Education</h2>
+      <div className="relative border-l border-gray-600 ml-6">
+        {timeline.map((item, i) => (
+          <motion.div
+            key={i}
+            className="mb-10 ml-6"
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="absolute w-4 h-4 bg-purple-500 rounded-full -left-2 top-2"></div>
+            <h3 className="font-semibold">{item.year}</h3>
+            <p className="text-gray-300">{item.title}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+import { motion } from "framer-motion";
+
+export default function Internship() {
+  return (
+    <section id="internship" className="py-20 px-8">
+      <h2 className="text-3xl font-bold mb-12">Internship / Training</h2>
+      <motion.div
+        className="p-6 rounded-xl bg-white/10 backdrop-blur-md hover:scale-105 transition cursor-pointer max-w-md"
+        whileHover={{ scale: 1.05 }}
+      >
+        <h3 className="font-semibold">Hands-On Training (7 Days)</h3>
+        <p className="text-gray-400">CSIR — Council of Scientific & Industrial Research • 2026</p>
+        <p className="mt-2 text-gray-300">
+          Focused on laboratory techniques, microbiological methods, and structured research workflows with practical exposure to scientific experimentation.
+        </p>
+      </motion.div>
+    </section>
+  );
+}
+import { motion } from "framer-motion";
+
+const skills = {
+  "Biological Sciences": ["Microbial Culturing", "Strain Isolation", "Gram Staining"],
+  "Bioprocess & Fermentation": ["Inoculum Development", "Process Parameters", "Growth Monitoring"],
+  "Laboratory Techniques": ["Aseptic Handling", "OD Analysis", "Culture Preservation"],
+  "Programming & Data": ["Python Fundamentals", "AI Basics", "Data Concepts"],
+  "Research Skills": ["Scientific Writing", "Technical Documentation", "Concept Analysis"],
+};
+
+export default function Skills() {
+  return (
+    <section id="skills" className="py-20 px-8">
+      <h2 className="text-3xl font-bold mb-12">Skills</h2>
+      <div className="grid md:grid-cols-3 gap-8">
+        {Object.entries(skills).map(([category, items], i) => (
+          <motion.div
+            key={i}
+            className="p-6 rounded-xl bg-white/10 backdrop-blur-md hover:scale-105 transition"
+            whileHover={{ scale: 1.05 }}
+          >
+            <h3 className="font-semibold mb-4">{category}</h3>
+            <ul className="space-y-2 text-gray-
